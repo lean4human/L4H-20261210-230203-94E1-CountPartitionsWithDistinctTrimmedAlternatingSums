@@ -24,6 +24,30 @@
           "value": "这一移位计数将普通分拆的交错部分和互异条件与经典的互异部分分拆计数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the empty partition qualifies and the comparison set contains the unique partition of one. A later zero term may occur in a qualifying partition.",
+        "correspondence": {
+          "conclusion": "At every natural input weight the number passing the test equals the number of distinct-part partitions of the next weight.",
+          "correspondence": "The partition finset enumerates inputs once. Its filter tests distinctness of the signed trimmed outputs and the second finset counts distinct-part partitions at the successor weight.",
+          "definitions": "List the positive parts in weakly decreasing order, start at zero, subtract the preceding sum from each part in the integers, and test the resulting terms for repetitions.",
+          "hypotheses": "Any natural input weight is allowed. Positivity and exact total are part of the partition type and weakly decreasing order comes from sorting.",
+          "reviewer": "site-review-ekhXRM1ZXprybIdxfwnp_eCXXBUAkhIHnaOaTNOkO84",
+          "scope": "The scope is the counting conjecture from the Comments with the example table’s indexing. The auxiliary strict-tail criterion and nearby sequence variants are separate from the target.",
+          "source_statement": "Gus Wiseman asks for an ordinary partition count in the Comments of OEIS A392698. The displayed counts by weight fix the shift of one in the comparison sequence."
+        },
+        "dependencies": "Mathlib partitions, multiset sorting, list distinctness and finite-set cardinality provide the counting abstractions. The target defines the recurrence locally and has no proof dependency.",
+        "domains": "The weights and parts are natural numbers. Parts are positive and the accumulator and all output values are integers.",
+        "evidence": {
+          "audit_sha256": "772604105b6e7a3b782fe21f4a04ee76c562832fdeef7902408b9b197aa00423",
+          "owner_pull_request": 1,
+          "proposal_sha256": "feb2e760361581671d8dcc6a87767a8a02e78d82e26f5ac8bb9a26627bac36b8"
+        },
+        "nonvacuity": "The empty partition witnesses the input class at zero, and the one-part partition witnesses it at each positive weight. The successor weight always has a distinct-parts singleton.",
+        "preparer": "site-publication-9f9483ed5fcb5f0cc35c7e04561ea6a0cdd981d0",
+        "reviewer": "site-review-ekhXRM1ZXprybIdxfwnp_eCXXBUAkhIHnaOaTNOkO84",
+        "source_sha256": "6a0cc71683c1081c599391855a683ac98e813df483184cbff3585f15bda6f7ae",
+        "target_digest": "5d6e0960b75234c2205cd65d3c3fff6be6c8c656bbfa80dd9c861ac09ad396ba"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "9f9483ed5fcb5f0cc35c7e04561ea6a0cdd981d0",
         "sha256": "6a0cc71683c1081c599391855a683ac98e813df483184cbff3585f15bda6f7ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d6e0960b75234c2205cd65d3c3fff6be6c8c656bbfa80dd9c861ac09ad396ba"
     }
   }
