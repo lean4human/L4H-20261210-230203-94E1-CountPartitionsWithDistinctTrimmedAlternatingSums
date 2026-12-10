@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-230203-94E1-CountPartitionsWithDistinctTrimmedAlternatingSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a partition \\(q=(q_1,\\ldots,q_k)\\) of \\(n\\), set \\(s_0=0\\) and \\(s_j=q_j-s_{j-1}\\) for \\(1\\le j\\le k\\). Let \\(T(n)\\) be the number of such partitions for which \\(s_1,\\ldots,s_k\\) are pairwise distinct. Let \\(d(m)\\) be the number of partitions of \\(m\\) into distinct positive parts. Prove that\n\\[\nT(n)=d(n+1)\\qquad\\text{for every }n\\ge 0.\n\\]",
+          "title": "Counting partitions with distinct trimmed alternating partial sums",
+          "value": "The shifted count connects a condition on alternating partial sums of an ordinary partition with the classical enumeration of partitions into distinct parts."
+        },
+        "zh": {
+          "statement": "给定 \\(n\\) 的一个分拆 \\(q=(q_1,\\ldots,q_k)\\)，令 \\(s_0=0\\)，并对 \\(1\\le j\\le k\\) 令 \\(s_j=q_j-s_{j-1}\\)。记 \\(T(n)\\) 为使 \\(s_1,\\ldots,s_k\\) 两两互异的分拆数，记 \\(d(m)\\) 为将 \\(m\\) 分拆成互异正整数的方式数。证明\n\\[\nT(n)=d(n+1)\\qquad\\text{对所有 }n\\ge 0\\text{ 成立。}\n\\]",
+          "title": "截去初始项后交错部分和互异的整数分拆计数",
+          "value": "这一移位计数将普通分拆的交错部分和互异条件与经典的互异部分分拆计数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A392698, Comments, the paragraph beginning “Conjecture: Integer partitions of this type” and the partition table immediately below it.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman posed the counting conjecture in OEIS A392698. The index shift follows the partition table in that entry. The Trureturing blueprint proves the corrected count in Theorem 1.4.",
+        "revision": "9f9483ed5fcb5f0cc35c7e04561ea6a0cdd981d0",
+        "sha256": "6a0cc71683c1081c599391855a683ac98e813df483184cbff3585f15bda6f7ae"
+      },
+      "state": "preparing",
+      "target_digest": "5d6e0960b75234c2205cd65d3c3fff6be6c8c656bbfa80dd9c861ac09ad396ba"
+    }
+  }
 }
