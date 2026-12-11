@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parts are positive integers in weakly decreasing order and satisfy \\(q_1+\\cdots+q_k=n\\).",
+      "id": "partition-domain",
+      "lean_fragment": "((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => (a392698TrimmedSums (p.parts.sort (· ≥ ·))).Nodup)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set \\(s_0=0\\) and \\(s_j=q_j-s_{j-1}\\) for \\(1\\le j\\le k\\).",
+      "id": "integer-recurrence",
+      "lean_fragment": "def a392698SumsFrom (z : ℤ) : List ℕ → List ℤ\n  | [] => []\n  | a :: q => ((a : ℤ) - z) :: a392698SumsFrom ((a : ℤ) - z) q\n\ndef a392698TrimmedSums (q : List ℕ) : List ℤ := a392698SumsFrom 0 q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(T(n)\\) be the number of such partitions for which \\(s_1,\\ldots,s_k\\) are pairwise distinct.",
+      "id": "trimmed-distinctness",
+      "lean_fragment": "(fun p => (a392698TrimmedSums (p.parts.sort (· ≥ ·))).Nodup)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(d(m)\\) be the number of partitions of \\(m\\) into distinct positive parts.",
+      "id": "distinct-part-count",
+      "lean_fragment": "(Nat.Partition.distincts (n + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\nT(n)=d(n+1)\\qquad\\text{for every }n\\ge 0.\n\\]",
+      "id": "universal-shifted-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => (a392698TrimmedSums (p.parts.sort (· ≥ ·))).Nodup)).card =\n    (Nat.Partition.distincts (n + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compute the recurrence in \\(\\mathbb{Z}\\) and omit \\(s_0\\) from the distinctness test. At \\(n=0\\) the empty partition qualifies.",
+      "id": "weight-zero-and-trimming",
+      "lean_fragment": "def a392698SumsFrom (z : ℤ) : List ℕ → List ℤ\n  | [] => []\n  | a :: q => ((a : ℤ) - z) :: a392698SumsFrom ((a : ℤ) - z) q\n\ndef a392698TrimmedSums (q : List ℕ) : List ℤ := a392698SumsFrom 0 q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f9483ed5fcb5f0cc35c7e04561ea6a0cdd981d0",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes the part order and signed subtraction, and gives an equality of finite partition counts at every natural weight, including the empty partition case.",
+      "credit": "Gus Wiseman proposed the count in the Comments of OEIS A392698 in January 2026. Trureturing Blueprint Theorem 1.4 gives the proof of the shifted count with a corresponding Lean declaration.",
+      "motivation": "Distinctness among signed partial sums gives another way to count partitions into distinct positive parts. Wiseman’s examples indicate an increase of one in the weight on the right.",
+      "statement": "For a partition \\(q=(q_1,\\ldots,q_k)\\) of \\(n\\), set \\(s_0=0\\) and \\(s_j=q_j-s_{j-1}\\) for \\(1\\le j\\le k\\). Let \\(T(n)\\) be the number of such partitions for which \\(s_1,\\ldots,s_k\\) are pairwise distinct. Let \\(d(m)\\) be the number of partitions of \\(m\\) into distinct positive parts. Prove that\n\\[\nT(n)=d(n+1)\\qquad\\text{for every }n\\ge 0.\n\\]",
+      "title": "Counting partitions with distinct trimmed alternating partial sums"
+    },
+    "zh": {
+      "contribution": "形式化规定分拆各部分的非增顺序与整数减法，并对每个自然数重量给出两类有限分拆的计数等式，涵盖空分拆。",
+      "credit": "古斯·维斯曼于二零二六年一月在 OEIS A392698 的评论栏提出计数猜想。Trureturing Blueprint 的定理 1.4 及对应的 Lean 声明证明了移位后的等式。",
+      "motivation": "普通分拆的有符号部分和互异条件，给出另一种互异正整数分拆计数。维斯曼所列例子表明，右侧应使用增加一后的重量。",
+      "statement": "给定 \\(n\\) 的一个分拆 \\(q=(q_1,\\ldots,q_k)\\)，令 \\(s_0=0\\)，并对 \\(1\\le j\\le k\\) 令 \\(s_j=q_j-s_{j-1}\\)。记 \\(T(n)\\) 为使 \\(s_1,\\ldots,s_k\\) 两两互异的分拆数，记 \\(d(m)\\) 为将 \\(m\\) 分拆成互异正整数的方式数。证明\n\\[\nT(n)=d(n+1)\\qquad\\text{对所有 }n\\ge 0\\text{ 成立。}\n\\]",
+      "title": "截去初始项后交错部分和互异的整数分拆计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-230203-94E1-CountPartitionsWithDistinctTrimmedAlternatingSums",
+  "review_scope": {
+    "boundary_cases": "At zero the empty partition qualifies and the comparison set contains the unique partition of one. A later zero term may occur in a qualifying partition.",
+    "correspondence": {
+      "conclusion": "At every natural input weight the number passing the test equals the number of distinct-part partitions of the next weight.",
+      "correspondence": "The partition finset enumerates inputs once. Its filter tests distinctness of the signed trimmed outputs and the second finset counts distinct-part partitions at the successor weight.",
+      "definitions": "List the positive parts in weakly decreasing order, start at zero, subtract the preceding sum from each part in the integers, and test the resulting terms for repetitions.",
+      "hypotheses": "Any natural input weight is allowed. Positivity and exact total are part of the partition type and weakly decreasing order comes from sorting.",
+      "reviewer": "site-review-ekhXRM1ZXprybIdxfwnp_eCXXBUAkhIHnaOaTNOkO84",
+      "scope": "The scope is the counting conjecture from the Comments with the example table’s indexing. The auxiliary strict-tail criterion and nearby sequence variants are separate from the target.",
+      "source_statement": "Gus Wiseman asks for an ordinary partition count in the Comments of OEIS A392698. The displayed counts by weight fix the shift of one in the comparison sequence."
+    },
+    "dependencies": "Mathlib partitions, multiset sorting, list distinctness and finite-set cardinality provide the counting abstractions. The target defines the recurrence locally and has no proof dependency.",
+    "domains": "The weights and parts are natural numbers. Parts are positive and the accumulator and all output values are integers.",
+    "nonvacuity": "The empty partition witnesses the input class at zero, and the one-part partition witnesses it at each positive weight. The successor weight always has a distinct-parts singleton.",
+    "preparer": "site-publication-9f9483ed5fcb5f0cc35c7e04561ea6a0cdd981d0",
+    "reviewer": "site-review-ekhXRM1ZXprybIdxfwnp_eCXXBUAkhIHnaOaTNOkO84",
+    "source_sha256": "6a0cc71683c1081c599391855a683ac98e813df483184cbff3585f15bda6f7ae",
+    "target_digest": "5d6e0960b75234c2205cd65d3c3fff6be6c8c656bbfa80dd9c861ac09ad396ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A392698, Comments, the paragraph beginning “Conjecture: Integer partitions of this type” and the partition table immediately below it.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the counting conjecture in OEIS A392698. The index shift follows the partition table in that entry. The Trureturing blueprint proves the corrected count in Theorem 1.4.",
+    "revision": "9f9483ed5fcb5f0cc35c7e04561ea6a0cdd981d0",
+    "sha256": "6a0cc71683c1081c599391855a683ac98e813df483184cbff3585f15bda6f7ae"
+  },
+  "source_digest": "6a0cc71683c1081c599391855a683ac98e813df483184cbff3585f15bda6f7ae",
+  "sources": {
+    "README.md": {
+      "sha256": "6a0cc71683c1081c599391855a683ac98e813df483184cbff3585f15bda6f7ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib.Data.Fintype.Card\n\ndef a392698SumsFrom (z : ℤ) : List ℕ → List ℤ\n  | [] => []\n  | a :: q => ((a : ℤ) - z) :: a392698SumsFrom ((a : ℤ) - z) q\n\ndef a392698TrimmedSums (q : List ℕ) : List ℤ := a392698SumsFrom 0 q\n\nopen scoped Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => (a392698TrimmedSums (p.parts.sort (· ≥ ·))).Nodup)).card =\n    (Nat.Partition.distincts (n + 1)).card\n",
+    "state": "preparing",
+    "target_digest": "5d6e0960b75234c2205cd65d3c3fff6be6c8c656bbfa80dd9c861ac09ad396ba"
+  },
+  "target_id": "proposition"
+}

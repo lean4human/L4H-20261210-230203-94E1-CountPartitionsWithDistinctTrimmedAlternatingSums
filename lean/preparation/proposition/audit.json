@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At weight zero positivity forces the empty list of parts, which sorting leaves empty.",
+      "clause": "partition-domain",
+      "conclusion": "Each ordinary partition enters the universe once, and its ordered list is passed to the filter.",
+      "definitions": "The partition type supplies positive parts and a fixed total, and descending multiset sorting gives their canonical list.",
+      "dependencies": "Mathlib Nat.Partition supplies positive parts and exact weight, and multiset sorting gives the order for the recurrence.",
+      "hypotheses": "Repeated positive parts are allowed. Sorting imposes weak decrease while preserving the part multiset and its total.",
+      "nonvacuity": "A single-part partition exists at each positive weight and belongs to the universe before filtering.",
+      "quantifiers": "For every natural input weight, the finite universe ranges over all ordinary partitions of that exact weight.",
+      "scope_and_credit": "The order is witnessed by Wiseman’s Comments table and by the decreasing prime-index examples in the original entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list produces no sums. For the source’s parts three, two, two, one the second sum is negative one.",
+      "clause": "integer-recurrence",
+      "conclusion": "Each step places its new signed value at the head of the output and continues with that value.",
+      "definitions": "The accumulator starts at integer zero. Each step casts the part to an integer and subtracts the preceding value.",
+      "dependencies": "The local recursion and signed subtraction implement the alternating sign formula of the Comments using the previous term.",
+      "hypotheses": "The recurrence takes a finite list of natural parts and the counted partitions supply their positive ordered parts.",
+      "nonvacuity": "The published nonempty examples exercise the zero initial value and include negative intermediate sums.",
+      "quantifiers": "The recurrence visits each part from the first to the last and returns one output term per part.",
+      "scope_and_credit": "Wiseman gives the sign and initial-value convention. Blueprint Definitions 1.1 and 1.2 formalize that recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partition with two ones produces the values one and zero and passes. An additional initial zero would change this case.",
+      "clause": "trimmed-distinctness",
+      "conclusion": "The filter retains the partitions whose trimmed alternating partial sums are pairwise distinct.",
+      "definitions": "List distinctness tests equality of output values. The trimmed recursion omits its starting accumulator.",
+      "dependencies": "The predicate combines the locally defined trimmed recurrence with Mathlib list distinctness and finite-set filtering.",
+      "hypotheses": "Input parts may repeat, and a zero output is permitted so long as its value occurs only once in the trimmed list.",
+      "nonvacuity": "The two partitions of weight two in the table both pass. The source example with parts three, two, two, one fails.",
+      "quantifiers": "For each partition in the finite universe, the filter compares every pair of different positions in the output list.",
+      "scope_and_credit": "Wiseman’s counting conjecture uses the trimmed list in the Comments. The untrimmed cross-reference is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least comparison weight is one, with one partition. At input weight two the comparison weight is three.",
+      "clause": "distinct-part-count",
+      "conclusion": "The right-hand side counts the distinct-part finset at the weight one greater than the input.",
+      "definitions": "The distinct-part finset consists of partitions at the given weight with no repeated parts.",
+      "dependencies": "Mathlib Nat.Partition.distincts and finite-set cardinality implement the distinct-part count linked as A000009.",
+      "hypotheses": "Positivity and exact total are intrinsic to the partition type, and the distinct-part finset excludes repeated parts.",
+      "nonvacuity": "The singleton of the successor weight belongs to the comparison class for every input.",
+      "quantifiers": "For every natural input weight the comparison count uses the next weight.",
+      "scope_and_credit": "Wiseman links the comparison sequence in the Comments, and the example table establishes the intended index shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero the unique qualifying empty partition is compared with the unique distinct-part partition of one.",
+      "clause": "universal-shifted-equality",
+      "conclusion": "The conclusion is the cardinality equality with a successor weight on the right, matching Blueprint Theorem 1.4.",
+      "definitions": "The left side counts the ordinary trimmed-distinct class and the right side counts the distinct-part class.",
+      "dependencies": "The target uses local recurrence definitions and Mathlib counting. The pinned upstream result has the same two counts.",
+      "hypotheses": "All natural input weights are admitted. The partition type and canonical sorting enforce the requirements on parts.",
+      "nonvacuity": "Weight two has two qualifying partitions. The distinct-part count at two is one and at three is two, so the shift matters.",
+      "quantifiers": "The proposition quantifies over every natural weight, including zero, with no upper bound.",
+      "scope_and_credit": "Wiseman asked the original partition counting question. Trureturing Blueprint Theorem 1.4 proves the corrected count at all weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-part input returns a single value. A subsequent zero value also qualifies in the partition with two ones.",
+      "clause": "weight-zero-and-trimming",
+      "conclusion": "The empty output is pairwise distinct and its partition contributes one at weight zero.",
+      "definitions": "The empty branch returns no values. Starting at integer zero only records terms after processing a part.",
+      "dependencies": "The empty recursion case, Mathlib partition positivity and list distinctness supply the boundary interpretation.",
+      "hypotheses": "An empty list of parts is permitted. Because the parts are positive, weight zero forces that list.",
+      "nonvacuity": "The empty partition and the singleton partition of one witness the boundary counts on the two sides.",
+      "quantifiers": "The recursion is defined for the empty list, and the universal natural-weight binder applies at zero.",
+      "scope_and_credit": "The original trimming rule makes sense for any finite list. Blueprint Theorem 1.4 includes zero in the unbounded statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "feb2e760361581671d8dcc6a87767a8a02e78d82e26f5ac8bb9a26627bac36b8",
+  "repository": "lean4human/L4H-20261210-230203-94E1-CountPartitionsWithDistinctTrimmedAlternatingSums",
+  "reviewer_operation": "site-review-ekhXRM1ZXprybIdxfwnp_eCXXBUAkhIHnaOaTNOkO84",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent original is Gus Wiseman’s OEIS A392698 Comments with the alternating-sum definition, counting conjecture and table. The frozen source and Lean fragments cover the integer recurrence, omission of the initial zero, positive parts in nonincreasing order and both finite counts. The count at weight two contains two partitions in the table, fixing the reference to the distinct-parts count at weight three. The same definitions cover zero. Together the clauses account for the complete universal shifted equality, with the proof supplied in Trureturing Blueprint Theorem 1.4.",
+  "source_digest": "6a0cc71683c1081c599391855a683ac98e813df483184cbff3585f15bda6f7ae",
+  "target_id": "proposition"
+}
