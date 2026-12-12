@@ -12,7 +12,11 @@ private theorem a392698SumsFrom_eq_upstream (z : ℤ) (parts : List ℕ) :
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro n
-  simpa only [a392698TrimmedSums,
-    D5.S1.Words.Compositions.TrimmedAlternatingPartitions.trimmedSums,
-    a392698SumsFrom_eq_upstream] using
+  have upstreamCount :=
     D5.S1.Words.Compositions.TrimmedAlternatingPartitions.card_trimmedSums_eq_distincts n
+  refine Eq.trans (congrArg (fun s : Finset (Nat.Partition n) => s.card) ?_) upstreamCount
+  apply Finset.ext
+  intro p
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, a392698TrimmedSums,
+    D5.S1.Words.Compositions.TrimmedAlternatingPartitions.trimmedSums,
+    a392698SumsFrom_eq_upstream]
